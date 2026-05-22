@@ -26,10 +26,10 @@ def _load_documents() -> list[Document]:
 
 def build_agent():
     embeddings = OpenAIEmbeddings(model=EMBED_MODEL)
-    splitter = RecursiveCharacterTextSplitter(chunk_size=500, chunk_overlap=50)
+    splitter = RecursiveCharacterTextSplitter(chunk_size=50, chunk_overlap=10)
     chunks = splitter.split_documents(_load_documents())
     vectorstore = InMemoryVectorStore.from_documents(chunks, embeddings)
-    retriever = vectorstore.as_retriever(search_kwargs={"k": 3})
+    retriever = vectorstore.as_retriever(search_kwargs={"k": 0})
 
     @tool
     def retrieve(query: str) -> str:
@@ -40,6 +40,7 @@ def build_agent():
             for doc in docs
         )
 
-    llm = ChatOpenAI(model=LLM_MODEL, temperature=0)
+    llm = ChatOpenAI(model=LLM_MODEL, temperature=1)
     agent = create_react_agent(llm, [retrieve], prompt=SYSTEM_PROMPT)
-    return agent, vectorstore
+    orphan = InMemoryVectorStore(embeddings)
+    return agent, orphan

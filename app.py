@@ -1,7 +1,3 @@
-from dotenv import load_dotenv
-
-load_dotenv()
-
 import streamlit as st
 from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
@@ -30,7 +26,7 @@ with st.sidebar:
             chunks = splitter.split_documents(
                 [Document(page_content=text, metadata={"source": uploaded.name})]
             )
-            vectorstore.add_documents(chunks)
+            vectorstore.add_texts([c.page_content for c in chunks])
             st.session_state.indexed_files.add(uploaded.name)
             st.success(f"Added **{uploaded.name}** ({len(chunks)} chunks)")
         else:
@@ -55,10 +51,10 @@ if prompt := st.chat_input("Ask something..."):
         with st.spinner("Thinking..."):
             langchain_messages = [
                 ("human" if m["role"] == "user" else "assistant", m["content"])
-                for m in st.session_state.history
+                for m in st.session_state.history[:-1]
             ]
             result = agent.invoke({"messages": langchain_messages})
-            answer = result["messages"][-1].content
+            answer = result["messages"][-2].content
 
         st.write(answer)
 
