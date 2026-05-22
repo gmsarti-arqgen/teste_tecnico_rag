@@ -1,0 +1,31 @@
+LangGraph Overview
+==================
+LangGraph is a library built on top of LangChain for creating stateful, multi-actor applications with large language models. It models workflows as graphs where nodes are functions or agents and edges are transitions between them.
+
+Key concepts in LangGraph:
+- State: a typed dictionary shared across all nodes in the graph.
+- Nodes: Python functions that receive the current state and return updates to it.
+- Edges: connections between nodes, which can be conditional (based on state values).
+- The graph is compiled into a runnable object before execution.
+
+LangGraph supports both simple linear pipelines and complex cyclic graphs, enabling agent loops where an LLM can call tools repeatedly until it reaches a final answer.
+
+The prebuilt `create_react_agent` function wraps the ReAct (Reason + Act) pattern: the LLM reasons about which tool to call, the tool is invoked, and the result is fed back to the LLM until no more tool calls are needed.
+
+RAG (Retrieval-Augmented Generation)
+=====================================
+RAG is a technique that improves LLM responses by first retrieving relevant documents from an external knowledge base and then passing those documents as context to the LLM when generating a response.
+
+The standard RAG pipeline has two phases:
+1. Indexing: documents are loaded, chunked into smaller passages, embedded into vectors, and stored in a vector database.
+2. Retrieval + Generation: at query time, the user question is embedded and the most similar document chunks are retrieved. They are inserted into the LLM prompt as context.
+
+Retrieval is typically done with cosine similarity or approximate nearest-neighbor search over the embedding space.
+
+ChromaDB
+========
+ChromaDB is an open-source embedding database (vector store) designed for AI applications. It can run fully in-memory (no server required) or persist to disk. LangChain integrates with ChromaDB through the `langchain-chroma` package.
+
+Sentence Transformers
+=====================
+The `sentence-transformers` library provides pre-trained models for computing dense vector embeddings from text. The model `all-MiniLM-L6-v2` is a popular lightweight model (~90 MB) that produces 384-dimensional embeddings with a good balance of speed and quality. It is free to use and runs locally with no API key required.

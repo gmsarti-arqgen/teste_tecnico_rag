@@ -1,0 +1,26 @@
+Acme Corp — Employee Handbook (excerpt)
+========================================
+
+Remote Work Policy
+------------------
+Employees may work remotely up to 3 days per week. Core collaboration hours are 10:00–15:00 in the employee's local timezone. Remote workers must maintain a reliable internet connection and be reachable via Slack during core hours.
+
+Time Off
+--------
+Full-time employees receive 20 days of paid time off per year, plus 10 public holidays. PTO accrues monthly and can carry over up to 5 days into the following year. Requests must be submitted at least 2 weeks in advance for absences longer than 3 days.
+
+Equipment
+---------
+New hires receive a laptop allowance of $2,000 and a home-office stipend of $500. Equipment must be returned within 5 business days of departure.
+
+Performance Reviews
+-------------------
+Reviews are conducted semi-annually in June and December. Each review includes a self-assessment, peer feedback from 2–3 colleagues, and a 1:1 with the direct manager. Compensation adjustments take effect the first day of the following quarter.
+
+Code of Conduct
+---------------
+All employees are expected to treat colleagues, customers, and partners with respect. Harassment, discrimination, and retaliation in any form are grounds for immediate termination. Concerns should be reported to HR at hr@acmecorp.example.com or through the anonymous ethics hotline.
+
+Security
+--------
+Employees must use the company VPN when accessing internal systems remotely. Passwords must be at least 16 characters and must not be reused across systems. MFA is mandatory for all company accounts. Report suspected security incidents to security@acmecorp.example.com within 1 hour of discovery.

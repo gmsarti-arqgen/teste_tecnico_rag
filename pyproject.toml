@@ -1,0 +1,14 @@
+[project]
+name = "technical-interview"
+version = "0.1.0"
+description = "Bare minimum RAG agent with LangGraph and Streamlit"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "langchain>=0.3",
+    "langchain-openai>=0.3",
+    "langchain-text-splitters>=0.3",
+    "langgraph>=0.2",
+    "python-dotenv>=1.0",
+    "streamlit>=1.40",
+]
